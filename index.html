@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroGame - Fly Through the Rings</title>
+    <meta name="description" content="A calm arcade flyer. Steer your plane around the obstacles and through the golden ring.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-container"></div>
+
+    <!-- In-game HUD -->
+    <div id="hud" class="hidden">
+        <div class="track-wrap">
+            <div id="level-name">Level 1</div>
+            <div class="track">
+                <div id="track-fill"></div>
+                <div id="track-plane"></div>
+                <div class="track-ring"></div>
+            </div>
+            <div class="remaining"><span id="remaining-display">3000</span> m to go</div>
+        </div>
+
+        <div class="stats">
+            <div class="stat"><span class="stat-label">Speed</span><span id="speed-display">50</span></div>
+            <div class="stat"><span class="stat-label">Score</span><span id="score-display">0</span></div>
+        </div>
+
+        <div id="hint" class="keys">
+            <span><kbd>W</kbd><kbd>S</kbd> speed</span>
+            <span><kbd>A</kbd><kbd>D</kbd> steer</span>
+            <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> dive / climb</span>
+            <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> look around</span>
+            <span><kbd>C</kbd> view</span>
+            <span><kbd>H</kbd> hide this</span>
+        </div>
+    </div>
+
+    <!-- Title / level select -->
+    <div id="menu" class="screen hidden">
+        <div class="title-block">
+            <div class="ring-mark"></div>
+            <h1>AeroGame</h1>
+            <p class="tagline">Fly through the golden ring</p>
+        </div>
+
+        <div class="levels">
+            <button class="level-btn" data-level="1">
+                <span class="lv-num">1</span><span class="lv-name">Grass</span><span class="lv-dist">3000 m</span>
+            </button>
+            <button class="level-btn locked" data-level="2" disabled>
+                <span class="lv-num">2</span><span class="lv-name">Ice</span><span class="lv-dist">6000 m</span>
+            </button>
+            <button class="level-btn locked" data-level="3" disabled>
+                <span class="lv-num">3</span><span class="lv-name">Desert</span><span class="lv-dist">9000 m</span>
+            </button>
+            <button class="level-btn locked" data-level="4" disabled>
+                <span class="lv-num">4</span><span class="lv-name">Halloween</span><span class="lv-dist">12000 m</span>
+            </button>
+            <button class="level-btn locked" data-level="5" disabled>
+                <span class="lv-num">5</span><span class="lv-name">Above Clouds</span><span class="lv-dist">15000 m</span>
+            </button>
+        </div>
+
+        <div class="keys">
+            <span><kbd>W</kbd><kbd>S</kbd> speed</span>
+            <span><kbd>A</kbd><kbd>D</kbd> steer</span>
+            <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> dive / climb</span>
+            <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> look around</span>
+            <span><kbd>C</kbd> view</span>
+        </div>
+    </div>
+
+    <!-- Crash / level complete -->
+    <div id="result" class="screen hidden">
+        <div class="card">
+            <h2 id="result-title">Crashed</h2>
+            <p id="result-reason">You hit an obstacle.</p>
+            <div class="result-stats">
+                <div><span class="stat-label">Score</span><b id="final-score">0</b></div>
+                <div><span class="stat-label">Distance</span><b><span id="final-distance">0</span> m</b></div>
+            </div>
+            <div class="buttons">
+                <button id="next-btn" class="btn primary">Try again</button>
+                <button id="retry-btn" class="btn hidden">Replay level</button>
+                <button id="menu-btn" class="btn">Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="screen">
+        <div class="title-block">
+            <div class="ring-mark spin"></div>
+            <h1>AeroGame</h1>
+        </div>
+        <div class="loading-track"><div id="loading-bar"></div></div>
+        <p id="loading-text" class="loading-text">Loading</p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
